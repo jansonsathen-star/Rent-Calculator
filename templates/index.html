@@ -1,0 +1,258 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>🏠 Rent Calculator</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🏠 Rent Calculator</h1>
+        <p>Manage your rent calculations easily</p>
+      </header>
+
+      <div class="tabs">
+        <button
+          class="tab-btn active"
+          onclick="showTab('calculate')">
+          Calculate Rent
+        </button>
+        <button
+          class="tab-btn"
+          onclick="showTab('split')">
+          Split Rent
+        </button>
+        <button
+          class="tab-btn"
+          onclick="showTab('record')">
+          Add Record
+        </button>
+        <button
+          class="tab-btn"
+          onclick="showTab('records')">
+          View Records
+        </button>
+        <button
+          class="tab-btn"
+          onclick="showTab('annual')">
+          Annual Summary
+        </button>
+      </div>
+
+      <!-- Calculate Rent Tab -->
+      <div
+        id="calculate"
+        class="tab-content active">
+        <h2>Calculate Total Rent</h2>
+        <form id="calculateForm">
+          <div class="form-group">
+            <label>Base Rent (PKR)</label>
+            <input
+              type="number"
+              id="base_rent"
+              required
+              placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Utilities (PKR)</label>
+            <input
+              type="number"
+              id="utilities"
+              placeholder="5000" />
+          </div>
+          <div class="form-group">
+            <label>Maintenance (PKR)</label>
+            <input
+              type="number"
+              id="maintenance"
+              placeholder="2000" />
+          </div>
+          <div class="form-group">
+            <label>Parking (PKR)</label>
+            <input
+              type="number"
+              id="parking"
+              placeholder="1000" />
+          </div>
+          <div class="form-group">
+            <label>Late Fee (PKR)</label>
+            <input
+              type="number"
+              id="late_fee"
+              placeholder="0" />
+          </div>
+          <button
+            type="submit"
+            class="btn">
+            Calculate
+          </button>
+        </form>
+        <div
+          id="calculateResult"
+          class="result"></div>
+      </div>
+
+      <!-- Split Rent Tab -->
+      <div
+        id="split"
+        class="tab-content">
+        <h2>Split Rent Among Roommates</h2>
+        <form id="splitForm">
+          <div class="form-group">
+            <label>Total Rent (PKR)</label>
+            <input
+              type="number"
+              id="split_total"
+              required
+              placeholder="60000" />
+          </div>
+          <div class="form-group">
+            <label>Number of Roommates</label>
+            <input
+              type="number"
+              id="roommates"
+              required
+              placeholder="3"
+              min="1" />
+          </div>
+          <button
+            type="submit"
+            class="btn">
+            Split Rent
+          </button>
+        </form>
+        <div
+          id="splitResult"
+          class="result"></div>
+      </div>
+
+      <!-- Add Record Tab -->
+      <div
+        id="record"
+        class="tab-content">
+        <h2>Add Rent Payment Record</h2>
+        <form id="recordForm">
+          <div class="form-group">
+            <label>Tenant Name</label>
+            <input
+              type="text"
+              id="tenant_name"
+              required
+              placeholder="Ali Khan" />
+          </div>
+          <div class="form-group">
+            <label>Month</label>
+            <select
+              id="month"
+              required>
+              <option value="">Select Month</option>
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input
+              type="number"
+              id="year"
+              required
+              placeholder="2026"
+              min="2020"
+              max="2030" />
+          </div>
+          <div class="form-group">
+            <label>Amount Paid (PKR)</label>
+            <input
+              type="number"
+              id="amount_paid"
+              required
+              placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Payment Date</label>
+            <input
+              type="date"
+              id="payment_date" />
+          </div>
+          <button
+            type="submit"
+            class="btn">
+            Add Record
+          </button>
+        </form>
+        <div
+          id="recordResult"
+          class="result"></div>
+      </div>
+
+      <!-- View Records Tab -->
+      <div
+        id="records"
+        class="tab-content">
+        <h2>All Rent Records</h2>
+        <button
+          onclick="loadRecords()"
+          class="btn">
+          Refresh Records
+        </button>
+        <div
+          id="recordsList"
+          class="records-list"></div>
+      </div>
+
+      <!-- Annual Summary Tab -->
+      <div
+        id="annual"
+        class="tab-content">
+        <h2>Annual Rent Summary</h2>
+        <form id="annualForm">
+          <div class="form-group">
+            <label>Monthly Rent (PKR)</label>
+            <input
+              type="number"
+              id="monthly_rent"
+              required
+              placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Months Paid</label>
+            <input
+              type="number"
+              id="months_paid"
+              value="12"
+              min="1"
+              max="12" />
+          </div>
+          <button
+            type="submit"
+            class="btn">
+            Calculate Summary
+          </button>
+        </form>
+        <div
+          id="annualResult"
+          class="result"></div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
